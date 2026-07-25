@@ -1,0 +1,407 @@
+{
+  "version": "ccr-ref-1.2",
+  "factors": {
+    "F1": {
+      "name": "Balance-sheet strength",
+      "weight": 0.2,
+      "signature": false
+    },
+    "F2": {
+      "name": "Liquidity / collateral resilience",
+      "weight": 0.25,
+      "signature": true
+    },
+    "F3": {
+      "name": "Market-implied risk",
+      "weight": 0.15,
+      "signature": false
+    },
+    "F4": {
+      "name": "Business-mix / commodity exposure",
+      "weight": 0.25,
+      "signature": true
+    },
+    "F5": {
+      "name": "Event / news",
+      "weight": 0.15,
+      "signature": false
+    }
+  },
+  "f6": {
+    "mode": "overlay",
+    "cap": 5.0
+  },
+  "bands": [
+    {
+      "name": "Strong",
+      "min": 80,
+      "action": "Full credit lines; standard terms."
+    },
+    {
+      "name": "Stable",
+      "min": 65,
+      "action": "Standard terms; routine monitoring."
+    },
+    {
+      "name": "Watch",
+      "min": 50,
+      "action": "Tighten terms or request collateral; review quarterly."
+    },
+    {
+      "name": "Stressed",
+      "min": 35,
+      "action": "Cap or reduce exposure; require collateral."
+    },
+    {
+      "name": "Distressed",
+      "min": 0,
+      "action": "Exit / no new exposure; escalate."
+    }
+  ],
+  "curves": {
+    "F1": {
+      "signature": false,
+      "metrics": [
+        {
+          "key": "leverage",
+          "label": "Leverage (Debt/EBITDA)",
+          "direction": "lower better",
+          "weight": 0.45,
+          "anchors": [
+            [
+              2.0,
+              95
+            ],
+            [
+              3.0,
+              85
+            ],
+            [
+              4.0,
+              70
+            ],
+            [
+              5.0,
+              56
+            ],
+            [
+              6.0,
+              44
+            ],
+            [
+              7.0,
+              32
+            ],
+            [
+              8.0,
+              20
+            ],
+            [
+              10.0,
+              10
+            ]
+          ]
+        },
+        {
+          "key": "coverage",
+          "label": "Coverage (EBITDA/Interest)",
+          "direction": "higher better",
+          "weight": 0.4,
+          "anchors": [
+            [
+              1.0,
+              10
+            ],
+            [
+              1.5,
+              26
+            ],
+            [
+              2.0,
+              40
+            ],
+            [
+              3.0,
+              55
+            ],
+            [
+              4.0,
+              68
+            ],
+            [
+              6.0,
+              80
+            ],
+            [
+              8.0,
+              88
+            ],
+            [
+              12.0,
+              95
+            ]
+          ]
+        },
+        {
+          "key": "liquidity",
+          "label": "Liquidity (current ratio)",
+          "direction": "higher better",
+          "weight": 0.15,
+          "anchors": [
+            [
+              0.6,
+              28
+            ],
+            [
+              0.8,
+              45
+            ],
+            [
+              1.0,
+              60
+            ],
+            [
+              1.2,
+              72
+            ],
+            [
+              1.5,
+              85
+            ],
+            [
+              2.0,
+              92
+            ]
+          ]
+        }
+      ]
+    },
+    "F2": {
+      "signature": true,
+      "metrics": [
+        {
+          "key": "cash_to_debt",
+          "label": "Cash \u00f7 total debt",
+          "direction": "higher better",
+          "weight": 0.55,
+          "anchors": [
+            [
+              0.05,
+              20
+            ],
+            [
+              0.1,
+              38
+            ],
+            [
+              0.2,
+              58
+            ],
+            [
+              0.35,
+              75
+            ],
+            [
+              0.5,
+              88
+            ],
+            [
+              0.75,
+              95
+            ]
+          ]
+        },
+        {
+          "key": "cash_to_cl",
+          "label": "Cash \u00f7 current liabilities",
+          "direction": "higher better",
+          "weight": 0.45,
+          "anchors": [
+            [
+              0.1,
+              25
+            ],
+            [
+              0.25,
+              45
+            ],
+            [
+              0.5,
+              65
+            ],
+            [
+              0.75,
+              80
+            ],
+            [
+              1.0,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    "F3": {
+      "signature": false,
+      "metrics": [
+        {
+          "key": "dtd",
+          "label": "Distance-to-default (\u03c3)",
+          "direction": "higher better",
+          "weight": 0.7,
+          "anchors": [
+            [
+              0.5,
+              12
+            ],
+            [
+              1.0,
+              25
+            ],
+            [
+              2.0,
+              45
+            ],
+            [
+              3.0,
+              62
+            ],
+            [
+              4.0,
+              76
+            ],
+            [
+              6.0,
+              90
+            ]
+          ]
+        },
+        {
+          "key": "vol",
+          "label": "Equity vol overlay (90d annualized)",
+          "direction": "lower better",
+          "weight": 0.3,
+          "anchors": [
+            [
+              0.2,
+              88
+            ],
+            [
+              0.35,
+              70
+            ],
+            [
+              0.5,
+              52
+            ],
+            [
+              0.7,
+              34
+            ],
+            [
+              1.0,
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    "F4": {
+      "signature": true,
+      "metrics": []
+    },
+    "F5": {
+      "signature": false,
+      "metrics": []
+    }
+  },
+  "taxonomy": [
+    {
+      "bucket": "Regulated utility",
+      "exposure": 15,
+      "notes": "Rate-based; cost recovery insulates earnings."
+    },
+    {
+      "bucket": "Integrated utility",
+      "exposure": 40,
+      "notes": "Regulated core + some merchant/retail."
+    },
+    {
+      "bucket": "Midstream / pipelines",
+      "exposure": 50,
+      "notes": "Fee-based but volume- and spread-sensitive."
+    },
+    {
+      "bucket": "IPP / merchant generation",
+      "exposure": 75,
+      "notes": "Earnings swing directly with power prices."
+    },
+    {
+      "bucket": "Power & gas marketing / trading",
+      "exposure": 90,
+      "notes": "Pure commodity & collateral risk."
+    }
+  ],
+  "missing_data": "redistribute",
+  "staleness_days": 400,
+  "disclaimer": "Decision-support, not a credit rating. Transparent public-data methodology; outputs are explainable and intended for human review.",
+  "f5_base": 70.0,
+  "f5_events": [
+    [
+      "downgrade",
+      -15.0
+    ],
+    [
+      "covenant breach",
+      -30.0
+    ],
+    [
+      "going concern",
+      -30.0
+    ],
+    [
+      "default",
+      -35.0
+    ],
+    [
+      "bankruptcy",
+      -40.0
+    ],
+    [
+      "outage",
+      -10.0
+    ],
+    [
+      "litigation",
+      -10.0
+    ],
+    [
+      "investigation",
+      -12.0
+    ],
+    [
+      "regulatory penalty",
+      -12.0
+    ],
+    [
+      "dividend cut",
+      -10.0
+    ],
+    [
+      "refinancing",
+      8.0
+    ],
+    [
+      "liquidity upsize",
+      8.0
+    ],
+    [
+      "upgrade",
+      6.0
+    ],
+    [
+      "positive outlook",
+      6.0
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "counterparty-credit": {
+      "command": "/ABSOLUTE/PATH/TO/tenor/.venv/bin/python",
+      "args": ["-m", "counterparty_credit.server"]
+    }
+  }
+}

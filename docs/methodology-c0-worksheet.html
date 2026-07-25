@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tenor · c0 Methodology Worksheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#091523; --navy-2:#0E2138; --panel:#102740;
+    --panel-line:rgba(56,214,196,0.16);
+    --teal:#34D6C4; --teal-bright:#74F2E1; --amber:#F2A23D;
+    --amber-soft:rgba(242,162,61,.10); --amber-line:rgba(242,162,61,.34);
+    --ink:#E9F1F8; --ink-2:#C2D1E0; --ink-3:#7E91A8; --dim:#5C6E83;
+    --bad:#F2683D;
+    --max:880px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--navy);color:var(--ink-2);
+    font-family:'Inter',system-ui,sans-serif;line-height:1.5;
+    background-image:radial-gradient(900px 480px at 80% -8%,rgba(52,214,196,.06),transparent 60%);
+    padding-bottom:120px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{padding:54px 0 26px}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+  h1{font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(34px,7vw,52px);line-height:.98;color:var(--ink);
+    letter-spacing:-.03em;margin:12px 0 0}
+  .lede{font-size:15px;color:var(--ink-3);max-width:600px;margin-top:16px;line-height:1.6}
+  .lede b{color:var(--ink-2)}
+  .legend{display:flex;gap:18px;margin-top:18px;font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);align-items:center;flex-wrap:wrap}
+  .lg-d{width:7px;height:7px;background:var(--teal);transform:rotate(45deg);display:inline-block;margin-right:6px}
+  .lg-y{color:var(--amber);font-weight:600}
+
+  /* sticky status bar */
+  .status{position:sticky;top:0;z-index:20;margin-top:24px;
+    background:rgba(9,21,35,.86);backdrop-filter:blur(10px);
+    border:1px solid var(--panel-line);border-radius:12px;padding:12px 16px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .status .wsum{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink-2)}
+  .status .wsum b{font-size:18px;font-family:'Space Grotesk',sans-serif}
+  .pill{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;
+    text-transform:uppercase;padding:3px 9px;border-radius:5px;border:1px solid}
+  .pill.ok{color:var(--teal);border-color:var(--panel-line);background:rgba(52,214,196,.08)}
+  .pill.bad{color:var(--bad);border-color:rgba(242,104,61,.3);background:rgba(242,104,61,.08)}
+  .status .actions{margin-left:auto;display:flex;gap:8px}
+
+  button.ctrl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--ink-2);background:rgba(255,255,255,.04);
+    border:1px solid var(--panel-line);border-radius:7px;padding:7px 12px;cursor:pointer;
+    transition:.15s}
+  button.ctrl:hover{border-color:var(--teal);color:var(--teal)}
+  button.ctrl.primary{background:rgba(52,214,196,.12);border-color:var(--teal);color:var(--teal-bright)}
+  button.ctrl.amber{border-color:var(--amber-line);color:var(--amber)}
+  button.ctrl.amber:hover{background:var(--amber-soft)}
+  button.mini{font-family:'IBM Plex Mono',monospace;font-size:11px;background:rgba(255,255,255,.04);
+    color:var(--ink-3);border:1px solid var(--panel-line);border-radius:6px;
+    padding:4px 9px;cursor:pointer}
+  button.mini:hover{color:var(--teal);border-color:var(--teal)}
+
+  /* decision sections */
+  section.dec{margin-top:22px;background:linear-gradient(180deg,var(--navy-2),var(--navy));
+    border:1px solid var(--panel-line);border-radius:16px;padding:24px}
+  .dhead{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+  .dnum{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;
+    color:var(--teal);letter-spacing:.1em}
+  .dtitle{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:21px;
+    color:var(--ink);letter-spacing:-.01em}
+  .you-tag{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--amber);border:1px solid var(--amber-line);
+    background:var(--amber-soft);border-radius:5px;padding:2px 7px;margin-left:auto;align-self:center}
+  .sig-tag{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--teal);border:1px solid var(--panel-line);
+    border-radius:5px;padding:2px 7px}
+  .dwhy{font-size:13.5px;color:var(--ink-3);line-height:1.6;margin:6px 0 18px;max-width:640px}
+  .dwhy b{color:var(--ink-2)}
+
+  label.fld{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+  input[type=text],input[type=number],textarea,select{
+    font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);
+    background:rgba(255,255,255,.03);border:1px solid var(--panel-line);
+    border-radius:8px;padding:9px 11px;width:100%;transition:.15s}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);
+    background:rgba(52,214,196,.05)}
+  textarea{resize:vertical;font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.6}
+  input[type=number]{font-family:'IBM Plex Mono',monospace}
+
+  /* weights */
+  .wrow{display:grid;grid-template-columns:1fr 96px;gap:14px;align-items:center;
+    padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .wrow:last-of-type{border-bottom:none}
+  .wname{font-size:14.5px;color:var(--ink-2)}
+  .wname .id{font-family:'IBM Plex Mono',monospace;color:var(--teal);font-size:12px;margin-right:8px}
+  .wname .sig{color:var(--amber);font-size:11px;font-family:'IBM Plex Mono',monospace;margin-left:8px}
+  .wname small{display:block;color:var(--ink-3);font-size:12px;margin-top:1px}
+  .winput{display:flex;align-items:center;gap:4px}
+  .winput input{text-align:right;padding:7px 9px}
+  .winput .pct{color:var(--ink-3);font-family:'IBM Plex Mono',monospace;font-size:13px}
+
+  .seg{display:inline-flex;border:1px solid var(--panel-line);border-radius:8px;overflow:hidden}
+  .seg button{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;
+    background:transparent;color:var(--ink-3);border:none;padding:7px 13px;cursor:pointer;
+    border-right:1px solid var(--panel-line)}
+  .seg button:last-child{border-right:none}
+  .seg button.on{background:rgba(52,214,196,.12);color:var(--teal-bright)}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-2);
+    border:1px solid var(--panel-line);border-radius:8px;padding:8px 12px;cursor:pointer;
+    user-select:none;transition:.15s;background:rgba(52,214,196,.08)}
+  .chip.off{opacity:.4;background:transparent}
+  .chip .x{color:var(--teal);margin-right:7px}
+  .chip.off .x{color:var(--dim)}
+
+  /* generic table */
+  table.grid{width:100%;border-collapse:collapse;margin-top:4px}
+  table.grid th{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-3);text-align:left;padding:6px 8px;font-weight:500;
+    border-bottom:1px solid var(--panel-line)}
+  table.grid td{padding:5px 8px;vertical-align:middle}
+  table.grid input{padding:6px 9px}
+  td.rm{width:34px;text-align:center}
+  .rmbtn{background:none;border:none;color:var(--dim);cursor:pointer;font-size:16px;line-height:1}
+  .rmbtn:hover{color:var(--bad)}
+
+  .bandrow{display:grid;grid-template-columns:120px 86px 1fr;gap:12px;align-items:center;
+    padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .bandrow:last-child{border-bottom:none}
+  .bname{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px}
+  .b-strong{color:var(--teal-bright)} .b-stable{color:var(--teal)}
+  .b-watch{color:var(--amber)} .b-stressed{color:#F2873D} .b-distressed{color:var(--bad)}
+  .gte{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-3);text-align:right}
+
+  /* curve blocks */
+  .curve{margin-top:14px;border:1px solid var(--panel-line);border-radius:11px;overflow:hidden}
+  .curve.sig{border-color:var(--amber-line)}
+  .curve-h{display:flex;align-items:center;gap:10px;padding:12px 15px;cursor:pointer;
+    background:rgba(255,255,255,.02)}
+  .curve-h .fid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--teal);font-weight:600}
+  .curve.sig .fid{color:var(--amber)}
+  .curve-h .fnm{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--ink);font-size:15px}
+  .curve-h .car{margin-left:auto;color:var(--ink-3);font-size:12px;transition:.2s}
+  .curve.open .car{transform:rotate(90deg)}
+  .curve-b{display:none;padding:0 15px 15px}
+  .curve.open .curve-b{display:block}
+  .metric{margin-top:13px}
+  .metric .ml{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-2);margin-bottom:5px}
+  .metric .md{color:var(--ink-3);font-size:11.5px;margin-bottom:6px}
+  .dir{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--dim);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:1px 6px;margin-left:7px}
+
+  .radio-set{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+  .radio{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;color:var(--ink-2)}
+  .radio input{margin-top:3px;accent-color:var(--teal)}
+  .radio small{display:block;color:var(--ink-3);font-size:12.5px}
+  .check{display:flex;gap:9px;align-items:center;margin-top:12px;font-size:13.5px;color:var(--ink-2);cursor:pointer}
+  .check input{accent-color:var(--teal);width:16px;height:16px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:560px){.two{grid-template-columns:1fr}.wrow{grid-template-columns:1fr 84px}}
+
+  .hint{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.55}
+  .hint code{font-family:'IBM Plex Mono',monospace;color:var(--ink-3);background:rgba(255,255,255,.04);
+    padding:1px 5px;border-radius:4px}
+
+  /* export drawer */
+  .export{margin-top:30px;background:var(--panel);border:1px solid var(--panel-line);
+    border-radius:16px;padding:24px}
+  .export h2{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;color:var(--ink);margin:0}
+  #out{margin-top:14px;min-height:200px;display:none}
+  .savednote{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--dim);margin-top:10px}
+  footer{margin-top:40px;font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--dim);line-height:1.7;border-top:1px solid rgba(255,255,255,.06);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Tenor · P3 · c0</div>
+    <h1>Methodology prep worksheet</h1>
+    <p class="lede">Every field is pre-filled with <b>Claude's proposed default</b> — your job is to
+      override what your judgment disagrees with. Spend your time on the two <span class="lg-y">signature</span>
+      factors (F2, F4); the rest are quick confirms. When you're done, hit <b>Export</b> and paste the
+      spec back into chat — that becomes the thing I code P3 against.</p>
+    <div class="legend">
+      <span><span class="lg-d"></span>BUILD (Claude)</span>
+      <span class="lg-y">★ YOUR CALL</span>
+      <span>◆ signature factor — where the edge is</span>
+    </div>
+  </header>
+
+  <div class="status">
+    <div class="wsum">weights total&nbsp; <b id="wtotal">100</b><span style="color:var(--ink-3)">/100</span></div>
+    <span class="pill ok" id="wpill">balanced</span>
+    <div class="actions">
+      <button class="mini" onclick="normalize()">normalize → 100</button>
+      <button class="ctrl amber" onclick="resetAll()">reset defaults</button>
+      <button class="ctrl primary" onclick="exportSpec()">Export spec ↓</button>
+    </div>
+  </div>
+
+  <!-- D1 ROSTER -->
+  <section class="dec">
+    <div class="dhead"><span class="dnum">D1</span><span class="dtitle">Factor roster</span>
+      <span class="you-tag">★ your call</span></div>
+    <p class="dwhy">Which factors make the v1 composite. F1–F5 are the core. <b>F6 (transition / regulatory)</b>
+      is the open question — carry it as a small overlay that nudges the score, promote it to a full weighted
+      factor, or leave it out of v1.</p>
+    <label class="fld">Core factors (toggle off to exclude)</label>
+    <div class="chips" id="roster">
+      <div class="chip" data-f="F1"><span class="x">◆</span>F1 Balance-sheet</div>
+      <div class="chip" data-f="F2"><span class="x">◆</span>F2 Liquidity / collateral</div>
+      <div class="chip" data-f="F3"><span class="x">◆</span>F3 Market-implied</div>
+      <div class="chip" data-f="F4"><span class="x">◆</span>F4 Business-mix</div>
+      <div class="chip" data-f="F5"><span class="x">◆</span>F5 Event / news</div>
+    </div>
+    <label class="fld" style="margin-top:18px">F6 — transition / regulatory overlay</label>
+    <div class="seg" id="f6mode">
+      <button data-v="overlay" class="on">Overlay (±cap)</button>
+      <button data-v="factor">Full factor</button>
+      <button data-v="out">Out of v1</button>
+    </div>
+  </section>
+
+  <!-- D2 WEIGHTS -->
+  <section class="dec">
+    <div class="dhead"><span class="dnum">D2</span><span class="dtitle">Weights</span>
+      <span class="you-tag">★ your call</span></div>
+    <p class="dwhy">Must total <b>100</b>. The tension: weight toward what's <b>objective</b> (F1, F3) or
+      toward what's <b>differentiated</b> (F2, F4). My default tilts to the signature factors — that's the
+      whole point of the project. React to it.</p>
+    <div id="weights"></div>
+    <div class="two" style="margin-top:18px">
+      <div>
+        <label class="fld">F6 overlay cap (± points)</label>
+        <input type="number" id="f6cap" value="5" min="0" max="20" step="1">
+      </div>
+    </div>
+  </section>
+
+  <!-- D3 BANDS -->
+  <section class="dec">
+    <div class="dhead"><span class="dnum">D3</span><span class="dtitle">Bands &amp; what they mean</span>
+      <span class="you-tag">★ your call</span></div>
+    <p class="dwhy">Cutoffs on 0–100, and the <b>operational meaning</b> of each — what a desk actually does
+      when a name lands there. The meaning is what turns a score into a tool.</p>
+    <div class="bandrow" style="border-bottom:1px solid var(--panel-line)">
+      <span class="gte" style="grid-column:1">band</span><span class="gte">score ≥</span>
+      <span class="gte" style="text-align:left">desk action</span>
+    </div>
+    <div id="bands"></div>
+    <p class="hint">Distressed is the floor (anything below Stressed's cutoff). Keep thresholds strictly
+      descending.</p>
+  </section>
+
+  <!-- D4 CURVES -->
+  <section class="dec">
+    <div class="dhead"><span class="dnum">D4</span><span class="dtitle">Sub-score curves</span></div>
+    <p class="dwhy">Each factor maps a real metric to a 0–100 sub-score through anchor points (interpolated
+      between). Edit anchors as <code style="font-family:'IBM Plex Mono'">value: score</code>, one per line.
+      <b>F2 and F4 carry the judgment</b> — they're expanded by default. F1's curve is the one already live
+      in <code>scoring.py</code>.</p>
+    <div id="curves"></div>
+  </section>
+
+  <!-- D5 TAXONOMY -->
+  <section class="dec">
+    <div class="dhead"><span class="dnum">D5</span><span class="dtitle">Business-mix taxonomy</span>
+      <span class="sig-tag">◆ feeds F4</span><span class="you-tag">★ your call</span></div>
+    <p class="dwhy">The buckets a counterparty's revenue gets classified into, and each bucket's baseline
+      <b>commodity exposure (0–100)</b> — higher exposure means more earnings swing with prices, which pulls
+      F4 down. This taxonomy is the most domain-specific thing in the whole engine. It's yours.</p>
+    <table class="grid">
+      <thead><tr><th style="width:46%">Revenue bucket</th><th style="width:22%">Exposure 0–100</th>
+        <th>Notes</th><th></th></tr></thead>
+      <tbody id="taxo"></tbody>
+    </table>
+    <button class="mini" style="margin-top:10px" onclick="addTaxo()">+ add bucket</button>
+    <p class="hint">A name's F4 input is the revenue-weighted blend of its buckets (set per name in c7).</p>
+  </section>
+
+  <!-- D6 MISSING DATA -->
+  <section class="dec">
+    <div class="dhead"><span class="dnum">D6</span><span class="dtitle">Missing-data policy</span>
+      <span class="you-tag">★ your call</span></div>
+    <p class="dwhy">When a factor can't be computed (no clean market signal, thin news, sparse filing), what
+      happens to its weight?</p>
+    <div class="radio-set" id="missing">
+      <label class="radio"><input type="radio" name="miss" value="redistribute" checked>
+        <span><b>Redistribute</b> its weight across the factors that did compute.
+        <small>Most forgiving — score stays on a 0–100 scale, no artificial penalty.</small></span></label>
+      <label class="radio"><input type="radio" name="miss" value="penalize">
+        <span><b>Penalize</b> the missing factor to a conservative floor, then blend.
+        <small>Treats absence of evidence as mild bad news.</small></span></label>
+      <label class="radio"><input type="radio" name="miss" value="abstain">
+        <span><b>Abstain</b> — refuse to score below a minimum factor count.
+        <small>Most conservative; fewer names get a number.</small></span></label>
+    </div>
+    <label class="check"><input type="checkbox" id="conf" checked>
+      Also attach a <b>confidence level</b> (factors-present ÷ factors-expected) to every result</label>
+  </section>
+
+  <!-- D7 STALENESS -->
+  <section class="dec">
+    <div class="dhead"><span class="dnum">D7</span><span class="dtitle">Staleness &amp; disclaimer</span>
+      <span class="you-tag">★ your call</span></div>
+    <div class="two">
+      <div>
+        <label class="fld">Max filing age before "stale" (days)</label>
+        <input type="number" id="staledays" value="400" min="60" step="10">
+        <div class="radio-set" style="margin-top:14px">
+          <label class="radio"><input type="radio" name="stale" value="flag" checked>
+            <span><b>Flag</b> stale in the output, still score.</span></label>
+          <label class="radio"><input type="radio" name="stale" value="refuse">
+            <span><b>Refuse</b> to score on stale data.</span></label>
+        </div>
+      </div>
+      <div>
+        <label class="fld">Disclaimer text (rides on every result)</label>
+        <textarea id="disclaimer" rows="6">Decision-support, not a credit rating. Transparent public-data methodology; outputs are explainable and intended for human review.</textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPORT -->
+  <div class="export">
+    <h2>Export your methodology spec</h2>
+    <p class="dwhy" style="margin:8px 0 0">Generates a clean spec (human-readable + a JSON block I can load
+      straight into the scoring config). Copy it into chat, or download the file.</p>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="ctrl primary" onclick="exportSpec()">Generate spec</button>
+      <button class="ctrl" onclick="copyOut()">Copy</button>
+      <button class="ctrl" onclick="downloadOut()">Download .md</button>
+    </div>
+    <textarea id="out" rows="16" readonly></textarea>
+    <div class="savednote" id="saved">autosaves to this browser as you type</div>
+  </div>
+
+  <footer>
+    TENOR · c0 of P3 · the engine<br>
+    once this is filled, c1–c5 (factor adapters) and c6 (aggregation) build directly from it ·
+    c7 (universe) and c8 (run + tune) are still yours
+  </footer>
+</div>
+
+<script>
+const DEFAULTS = {
+  roster: {F1:true,F2:true,F3:true,F4:true,F5:true},
+  f6mode: "overlay", f6cap: 5,
+  weights: {F1:20,F2:25,F3:15,F4:25,F5:15},
+  sig: {F2:true,F4:true},
+  fnames: {F1:"Balance-sheet strength",F2:"Liquidity / collateral resilience",
+           F3:"Market-implied risk",F4:"Business-mix / commodity exposure",F5:"Event / news"},
+  fsub: {F1:"leverage · coverage · liquidity",F2:"stress-coverage · days-liquidity",
+         F3:"distance-to-default · vol overlay",F4:"exposure → score · contract cover",
+         F5:"deduction model"},
+  bands: [
+    {n:"Strong",  c:"b-strong",   t:80, m:"Full credit lines; standard terms."},
+    {n:"Stable",  c:"b-stable",   t:65, m:"Standard terms; routine monitoring."},
+    {n:"Watch",   c:"b-watch",    t:50, m:"Tighten terms or request collateral; review quarterly."},
+    {n:"Stressed",c:"b-stressed", t:35, m:"Cap or reduce exposure; require collateral."},
+    {n:"Distressed",c:"b-distressed",t:0, m:"Exit / no new exposure; escalate."}
+  ],
+  curves: {
+    F1:{sig:false, metrics:[
+      {l:"Leverage (Debt/EBITDA)", dir:"lower better", d:"How many years of EBITDA the debt represents.",
+       a:"2: 95\n3: 85\n4: 70\n5: 56\n6: 44\n7: 32\n8: 20\n10: 10"},
+      {l:"Coverage (EBITDA/Interest)", dir:"higher better", d:"How comfortably cash earnings cover interest.",
+       a:"1: 10\n1.5: 26\n2: 40\n3: 55\n4: 68\n6: 80\n8: 88\n12: 95"},
+      {l:"Liquidity (current ratio)", dir:"higher better", d:"Current assets ÷ current liabilities.",
+       a:"0.6: 28\n0.8: 45\n1.0: 60\n1.2: 72\n1.5: 85\n2.0: 92"}
+    ]},
+    F2:{sig:true, metrics:[
+      {l:"Stress-coverage ratio", dir:"higher better",
+       d:"Available liquidity (cash + undrawn revolver) ÷ modeled peak collateral call. The single most energy-specific number in the model. ‹ the modeled peak call assumption is itself a sub-decision — note it.›",
+       a:"0.5: 15\n0.75: 35\n1.0: 55\n1.5: 75\n2.0: 88\n3.0: 95"},
+      {l:"Days of liquidity", dir:"higher better",
+       d:"Liquidity ÷ average daily collateral posting under a price-spike scenario.",
+       a:"5: 20\n15: 45\n30: 65\n60: 82\n90: 92"}
+    ]},
+    F3:{sig:false, metrics:[
+      {l:"Distance-to-default (σ)", dir:"higher better",
+       d:"Merton-style standard deviations between asset value and default point.",
+       a:"0.5: 12\n1: 25\n2: 45\n3: 62\n4: 76\n6: 90"},
+      {l:"Equity vol overlay (90d annualized)", dir:"lower better",
+       d:"Realized volatility as a market-stress read.",
+       a:"0.20: 88\n0.35: 70\n0.50: 52\n0.70: 34\n1.00: 15"}
+    ]},
+    F4:{sig:true, metrics:[
+      {l:"Exposure → score", dir:"lower exposure better",
+       d:"Maps the name's revenue-weighted commodity-exposure (from the D5 taxonomy) to a 0–100 sub-score.",
+       a:"15: 90\n40: 68\n50: 58\n65: 44\n75: 34\n90: 18"},
+      {l:"Contract-cover overlay", dir:"higher better",
+       d:"Share of forward volume hedged or contracted — cushions merchant exposure.",
+       a:"0.3: 30\n0.5: 50\n0.7: 70\n0.9: 88"}
+    ]},
+    F5:{sig:false, isEvent:true, metrics:[
+      {l:"Event deduction model", dir:"base 70, then apply",
+       d:"F5 starts neutral and moves on material public events. Points per event type (negatives subtract, positives add); clamp 0–100.",
+       a:"rating downgrade: -15\ncovenant breach / going concern: -30\nmajor outage or litigation: -10\nregulatory penalty: -12\nrefinancing / liquidity upsize: +8\nupgrade / positive outlook: +6"}
+    ]}
+  },
+  taxo: [
+    {b:"Regulated utility", e:15, n:"Rate-based; cost recovery insulates earnings."},
+    {b:"Integrated utility", e:40, n:"Regulated core + some merchant/retail."},
+    {b:"Midstream / pipelines", e:50, n:"Fee-based but volume- and spread-sensitive."},
+    {b:"IPP / merchant generation", e:75, n:"Earnings swing directly with power prices."},
+    {b:"Power & gas marketing / trading", e:90, n:"Pure commodity & collateral risk."}
+  ],
+  missing:"redistribute", conf:true,
+  staledays:400, stale:"flag",
+  disclaimer:"Decision-support, not a credit rating. Transparent public-data methodology; outputs are explainable and intended for human review."
+};
+
+const KEY="tenor_c0_v1";
+let S = load();
+
+function load(){ try{ const r=localStorage.getItem(KEY); if(r) return JSON.parse(r);}catch(e){} return clone(DEFAULTS); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); const n=document.getElementById('saved'); n.textContent="saved "+new Date().toLocaleTimeString(); }catch(e){} }
+
+/* ---- render ---- */
+function renderRoster(){
+  document.querySelectorAll('#roster .chip').forEach(ch=>{
+    const f=ch.dataset.f; ch.classList.toggle('off', !S.roster[f]);
+    ch.onclick=()=>{ S.roster[f]=!S.roster[f]; renderRoster(); renderWeights(); save(); };
+  });
+  document.querySelectorAll('#f6mode button').forEach(b=>{
+    b.classList.toggle('on', b.dataset.v===S.f6mode);
+    b.onclick=()=>{ S.f6mode=b.dataset.v; renderRoster(); save(); };
+  });
+  document.getElementById('f6cap').value=S.f6cap;
+}
+function renderWeights(){
+  const host=document.getElementById('weights'); host.innerHTML='';
+  ["F1","F2","F3","F4","F5"].forEach(f=>{
+    if(!S.roster[f]) return;
+    const row=document.createElement('div'); row.className='wrow';
+    const sig = S.sig[f] ? `<span class="sig">◆ signature</span>`:'';
+    row.innerHTML=`<div class="wname"><span class="id">${f}</span>${S.fnames[f]}${sig}
+        <small>${S.fsub[f]}</small></div>
+      <div class="winput"><input type="number" min="0" max="100" step="1" value="${S.weights[f]}"
+        data-f="${f}"><span class="pct">%</span></div>`;
+    host.appendChild(row);
+  });
+  host.querySelectorAll('input').forEach(inp=>{
+    inp.oninput=()=>{ S.weights[inp.dataset.f]=num(inp.value); updateTotal(); save(); };
+  });
+  updateTotal();
+}
+function updateTotal(){
+  let t=0; ["F1","F2","F3","F4","F5"].forEach(f=>{ if(S.roster[f]) t+=num(S.weights[f]); });
+  document.getElementById('wtotal').textContent=t;
+  const pill=document.getElementById('wpill');
+  if(t===100){ pill.className='pill ok'; pill.textContent='balanced'; }
+  else { pill.className='pill bad'; pill.textContent=(t>100?'over by '+(t-100):'short by '+(100-t)); }
+}
+function renderBands(){
+  const host=document.getElementById('bands'); host.innerHTML='';
+  S.bands.forEach((b,i)=>{
+    const row=document.createElement('div'); row.className='bandrow';
+    const thr = b.n==="Distressed"
+      ? `<span class="gte">— floor —</span>`
+      : `<input type="number" value="${b.t}" data-i="${i}" min="0" max="100" style="text-align:right">`;
+    row.innerHTML=`<span class="bname ${b.c}">${b.n}</span>${thr}
+      <input type="text" value="${esc(b.m)}" data-mi="${i}">`;
+    host.appendChild(row);
+  });
+  host.querySelectorAll('input[data-i]').forEach(inp=>inp.oninput=()=>{S.bands[inp.dataset.i].t=num(inp.value);save();});
+  host.querySelectorAll('input[data-mi]').forEach(inp=>inp.oninput=()=>{S.bands[inp.dataset.mi].m=inp.value;save();});
+}
+function renderCurves(){
+  const host=document.getElementById('curves'); host.innerHTML='';
+  ["F1","F2","F3","F4","F5"].forEach(f=>{
+    if(!S.roster[f]) return;
+    const c=S.curves[f]; const open = c.sig;
+    const wrap=document.createElement('div'); wrap.className='curve'+(c.sig?' sig':'')+(open?' open':'');
+    let body='';
+    c.metrics.forEach((m,mi)=>{
+      body+=`<div class="metric"><div class="ml">${esc(m.l)}<span class="dir">${esc(m.dir)}</span></div>
+        <div class="md">${esc(m.d)}</div>
+        <textarea rows="${Math.min(8,(m.a.split('\n').length+1))}" data-f="${f}" data-mi="${mi}">${esc(m.a)}</textarea></div>`;
+    });
+    wrap.innerHTML=`<div class="curve-h"><span class="fid">${f}</span>
+        <span class="fnm">${S.fnames[f]}</span>
+        ${c.sig?'<span class="sig-tag">◆ signature</span>':''}
+        <span class="car">▸</span></div><div class="curve-b">${body}</div>`;
+    host.appendChild(wrap);
+    wrap.querySelector('.curve-h').onclick=()=>wrap.classList.toggle('open');
+    wrap.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{S.curves[t.dataset.f].metrics[t.dataset.mi].a=t.value;save();});
+  });
+}
+function renderTaxo(){
+  const host=document.getElementById('taxo'); host.innerHTML='';
+  S.taxo.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><input type="text" value="${esc(r.b)}" data-i="${i}" data-k="b"></td>
+      <td><input type="number" value="${r.e}" min="0" max="100" data-i="${i}" data-k="e"></td>
+      <td><input type="text" value="${esc(r.n)}" data-i="${i}" data-k="n"></td>
+      <td class="rm"><button class="rmbtn" data-rm="${i}">×</button></td>`;
+    host.appendChild(tr);
+  });
+  host.querySelectorAll('input').forEach(inp=>inp.oninput=()=>{
+    const r=S.taxo[inp.dataset.i]; r[inp.dataset.k]= inp.dataset.k==='e'?num(inp.value):inp.value; save();
+  });
+  host.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.taxo.splice(b.dataset.rm,1);renderTaxo();save();});
+}
+function addTaxo(){ S.taxo.push({b:"",e:50,n:""}); renderTaxo(); save(); }
+
+function renderPolicies(){
+  document.querySelectorAll('input[name=miss]').forEach(r=>{
+    r.checked=(r.value===S.missing); r.onchange=()=>{S.missing=r.value;save();};});
+  const conf=document.getElementById('conf'); conf.checked=S.conf; conf.onchange=()=>{S.conf=conf.checked;save();};
+  document.querySelectorAll('input[name=stale]').forEach(r=>{
+    r.checked=(r.value===S.stale); r.onchange=()=>{S.stale=r.value;save();};});
+  const sd=document.getElementById('staledays'); sd.value=S.staledays; sd.oninput=()=>{S.staledays=num(sd.value);save();};
+  const ds=document.getElementById('disclaimer'); ds.value=S.disclaimer; ds.oninput=()=>{S.disclaimer=ds.value;save();};
+  const fc=document.getElementById('f6cap'); fc.oninput=()=>{S.f6cap=num(fc.value);save();};
+}
+function renderAll(){ renderRoster(); renderWeights(); renderBands(); renderCurves(); renderTaxo(); renderPolicies(); }
+
+/* ---- helpers ---- */
+function num(v){ const n=parseFloat(v); return isNaN(n)?0:n; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function normalize(){
+  const act=["F1","F2","F3","F4","F5"].filter(f=>S.roster[f]);
+  let t=act.reduce((s,f)=>s+num(S.weights[f]),0); if(t===0) return;
+  let acc=0;
+  act.forEach((f,i)=>{ if(i<act.length-1){ const w=Math.round(num(S.weights[f])/t*100); S.weights[f]=w; acc+=w; }
+    else S.weights[f]=100-acc; });
+  renderWeights(); save();
+}
+function resetAll(){ if(confirm("Reset every field to Claude's defaults? Your edits will be lost.")){ S=clone(DEFAULTS); save(); renderAll(); } }
+
+/* ---- export ---- */
+function parseAnchors(txt){ return txt.split('\n').map(l=>l.trim()).filter(Boolean)
+  .map(l=>{const i=l.lastIndexOf(':'); return [l.slice(0,i).trim(), l.slice(i+1).trim()];}); }
+
+function buildSpec(){
+  const act=["F1","F2","F3","F4","F5"].filter(f=>S.roster[f]);
+  const total=act.reduce((s,f)=>s+num(S.weights[f]),0);
+  let md=`# Tenor methodology — c0 output\n\n`;
+  md+=`> ${total===100?'weights balanced (100)':'⚠ weights total '+total+' — not 100'}\n\n`;
+  md+=`## Factors & weights\n`;
+  act.forEach(f=>{ md+=`- ${f} ${S.fnames[f]}: **${S.weights[f]}%**${S.sig[f]?' ◆ signature':''}\n`; });
+  md+=`- F6 transition/regulatory: **${S.f6mode}**${S.f6mode==='overlay'?` (±${S.f6cap} cap)`:''}\n\n`;
+  md+=`## Bands\n`;
+  S.bands.forEach(b=>{ md+=`- **${b.n}** ${b.n==='Distressed'?'(floor)':'≥ '+b.t} — ${b.m}\n`; });
+  md+=`\n## Sub-score curves\n`;
+  act.forEach(f=>{ md+=`\n### ${f} — ${S.fnames[f]}${S.sig[f]?' ◆':''}\n`;
+    S.curves[f].metrics.forEach(m=>{ md+=`- *${m.l}* (${m.dir}): `+
+      parseAnchors(m.a).map(p=>`${p[0]}→${p[1]}`).join(', ')+`\n`; }); });
+  md+=`\n## Business-mix taxonomy (F4 input)\n`;
+  S.taxo.forEach(r=>{ if(r.b) md+=`- ${r.b}: exposure ${r.e} — ${r.n}\n`; });
+  md+=`\n## Policies\n`;
+  md+=`- Missing data: **${S.missing}**${S.conf?' + confidence level attached':''}\n`;
+  md+=`- Staleness: > ${S.staledays}d → **${S.stale}**\n`;
+  md+=`- Disclaimer: ${S.disclaimer}\n`;
+
+  // machine block
+  const json={
+    factors:Object.fromEntries(act.map(f=>[f,{name:S.fnames[f],weight:S.weights[f],signature:!!S.sig[f]}])),
+    f6:{mode:S.f6mode,cap:S.f6cap},
+    weights_total:total,
+    bands:S.bands.map(b=>({name:b.n,min:b.t,action:b.m})),
+    curves:Object.fromEntries(act.map(f=>[f,{signature:S.curves[f].sig,event:!!S.curves[f].isEvent,
+      metrics:S.curves[f].metrics.map(m=>({label:m.l,direction:m.dir,anchors:parseAnchors(m.a)}))}])),
+    taxonomy:S.taxo.filter(r=>r.b).map(r=>({bucket:r.b,exposure:r.e,notes:r.n})),
+    missing_data:S.missing, confidence_flag:S.conf,
+    staleness_days:S.staledays, staleness_action:S.stale, disclaimer:S.disclaimer
+  };
+  md+=`\n## Machine spec (load into scoring config)\n\`\`\`json\n${JSON.stringify(json,null,2)}\n\`\`\`\n`;
+  return md;
+}
+function exportSpec(){ const out=document.getElementById('out'); out.style.display='block';
+  out.value=buildSpec(); out.scrollIntoView({behavior:'smooth',block:'center'}); }
+function copyOut(){ const o=document.getElementById('out'); if(!o.value)o.value=buildSpec(); o.style.display='block';
+  navigator.clipboard.writeText(o.value).then(()=>{const s=document.getElementById('saved');s.textContent='copied to clipboard ✓';}); }
+function downloadOut(){ const o=document.getElementById('out'); const txt=o.value||buildSpec();
+  const blob=new Blob([txt],{type:'text/markdown'}); const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='tenor-methodology-c0.md'; a.click(); }
+
+renderAll();
+</script>
+</body>
+</html>

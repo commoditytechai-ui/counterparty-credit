@@ -1,0 +1,37 @@
+{
+  "_about": "Counterparty Credit c7 — DRAFT universe for review. CIKs resolve on first run (left null). 'exposure' is the F4 commodity-exposure baseline from the locked taxonomy; adjust per name. Tickers/classifications are Claude's proposal — verify against current filings.",
+  "taxonomy_reference": {
+    "Regulated utility": 15,
+    "Integrated utility": 40,
+    "Midstream / pipelines": 50,
+    "IPP / merchant generation": 75,
+    "Power & gas marketing / trading": 90
+  },
+  "names": [
+    {"name": "Duke Energy", "ticker": "DUK", "cik": null, "bucket": "Regulated utility", "exposure": 15, "note": "Large multi-state regulated electric/gas."},
+    {"name": "Southern Company", "ticker": "SO", "cik": null, "bucket": "Regulated utility", "exposure": 15, "note": "Regulated SE utilities; some contracted gen."},
+    {"name": "American Electric Power", "ticker": "AEP", "cik": null, "bucket": "Regulated utility", "exposure": 15, "note": "Regulated + large T&D footprint."},
+    {"name": "Dominion Energy", "ticker": "D", "cik": null, "bucket": "Regulated utility", "exposure": 18, "note": "Mostly regulated post-divestitures; offshore wind build."},
+    {"name": "Exelon", "ticker": "EXC", "cik": null, "bucket": "Regulated utility", "exposure": 12, "note": "Pure regulated T&D after Constellation spin."},
+    {"name": "Xcel Energy", "ticker": "XEL", "cik": null, "bucket": "Regulated utility", "exposure": 15, "note": "Regulated; heavy renewables transition."},
+    {"name": "WEC Energy Group", "ticker": "WEC", "cik": null, "bucket": "Regulated utility", "exposure": 15, "note": "Regulated Midwest electric/gas."},
+    {"name": "Consolidated Edison", "ticker": "ED", "cik": null, "bucket": "Regulated utility", "exposure": 12, "note": "Regulated NY T&D; low commodity length."},
+    {"name": "Eversource Energy", "ticker": "ES", "cik": null, "bucket": "Regulated utility", "exposure": 18, "note": "Regulated New England; offshore-wind exposure being unwound."},
+    {"name": "Entergy", "ticker": "ETR", "cik": null, "bucket": "Regulated utility", "exposure": 18, "note": "Regulated Gulf utilities; some nuclear."},
+    {"name": "Ameren", "ticker": "AEE", "cik": null, "bucket": "Regulated utility", "exposure": 15, "note": "Regulated Missouri/Illinois."},
+    {"name": "DTE Energy", "ticker": "DTE", "cik": null, "bucket": "Regulated utility", "exposure": 18, "note": "Regulated Michigan + some non-utility."},
+    {"name": "PG&E", "ticker": "PCG", "cik": null, "bucket": "Regulated utility", "exposure": 20, "note": "Regulated CA; wildfire-liability overlay — edge case for F6."},
+    {"name": "NextEra Energy", "ticker": "NEE", "cik": null, "bucket": "Integrated utility", "exposure": 38, "note": "Regulated FPL + large merchant renewables (NEER)."},
+    {"name": "Sempra", "ticker": "SRE", "cik": null, "bucket": "Integrated utility", "exposure": 42, "note": "Regulated utilities + LNG/infrastructure."},
+    {"name": "Public Service Enterprise Group", "ticker": "PEG", "cik": null, "bucket": "Integrated utility", "exposure": 38, "note": "Regulated PSE&G + nuclear generation."},
+    {"name": "Williams Companies", "ticker": "WMB", "cik": null, "bucket": "Midstream / pipelines", "exposure": 48, "note": "Gas pipelines; largely fee-based."},
+    {"name": "Kinder Morgan", "ticker": "KMI", "cik": null, "bucket": "Midstream / pipelines", "exposure": 50, "note": "Gas/products pipelines; take-or-pay heavy."},
+    {"name": "ONEOK", "ticker": "OKE", "cik": null, "bucket": "Midstream / pipelines", "exposure": 52, "note": "NGL/gas gathering & processing; some spread risk."},
+    {"name": "Enterprise Products Partners", "ticker": "EPD", "cik": null, "bucket": "Midstream / pipelines", "exposure": 48, "note": "MLP; integrated NGL/crude midstream."},
+    {"name": "Energy Transfer", "ticker": "ET", "cik": null, "bucket": "Midstream / pipelines", "exposure": 55, "note": "MLP; large, some commodity-sensitive segments."},
+    {"name": "Vistra", "ticker": "VST", "cik": null, "bucket": "IPP / merchant generation", "exposure": 72, "note": "Merchant gen + large retail; nuclear/gas fleet."},
+    {"name": "NRG Energy", "ticker": "NRG", "cik": null, "bucket": "IPP / merchant generation", "exposure": 70, "note": "Merchant gen + retail; commodity + load exposure."},
+    {"name": "Constellation Energy", "ticker": "CEG", "cik": null, "bucket": "IPP / merchant generation", "exposure": 68, "note": "Largest US nuclear merchant fleet; sells into market."},
+    {"name": "Talen Energy", "ticker": "TLN", "cik": null, "bucket": "IPP / merchant generation", "exposure": 78, "note": "Merchant gen; recent restructuring history."}
+  ]
+}
