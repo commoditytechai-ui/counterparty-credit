@@ -1,6 +1,6 @@
 {
-  "_about": "Counterparty Credit universe — 27 names, six-bucket business-mix taxonomy (ccr-ref-1.3). 'anchor' is the F4 health anchor from the reference taxonomy: HIGHER = more credit-insulated. Do not confuse with the pre-1.3 'exposure' field, which ran the other way. Per-name 'anchor' may override the bucket default; where it does, 'override_note' says why. CIKs resolve on first run (left null).",
-  "methodology_version": "ccr-ref-1.3",
+  "_about": "Tenor universe \u2014 26 names, six-bucket business-mix taxonomy (tenor-ref-1.3). 'anchor' is the F4 health anchor from the reference taxonomy: HIGHER = more credit-insulated. Do not confuse with the pre-1.3 'exposure' field, which ran the other way. Per-name 'anchor' may override the bucket default; where it does, 'override_note' says why. CIKs resolve on first run (left null).",
+  "methodology_version": "tenor-ref-1.3",
   "taxonomy_reference": {
     "regulated": 85,
     "mostly_regulated": 72,
@@ -10,40 +10,217 @@
     "marketer_retail": 35
   },
   "names": [
-    {"name": "Duke Energy", "ticker": "DUK", "cik": null, "bucket": "regulated", "anchor": 85, "note": "Large multi-state regulated electric/gas."},
-    {"name": "Southern Company", "ticker": "SO", "cik": null, "bucket": "regulated", "anchor": 85, "note": "Regulated SE utilities; some contracted gen."},
-    {"name": "American Electric Power", "ticker": "AEP", "cik": null, "bucket": "regulated", "anchor": 85, "note": "Regulated + large T&D footprint."},
-    {"name": "Exelon", "ticker": "EXC", "cik": null, "bucket": "regulated", "anchor": 85, "note": "Pure regulated T&D after Constellation spin."},
-    {"name": "Xcel Energy", "ticker": "XEL", "cik": null, "bucket": "regulated", "anchor": 85, "note": "Regulated; heavy renewables transition."},
-    {"name": "WEC Energy Group", "ticker": "WEC", "cik": null, "bucket": "regulated", "anchor": 85, "note": "Regulated Midwest electric/gas."},
-    {"name": "Consolidated Edison", "ticker": "ED", "cik": null, "bucket": "regulated", "anchor": 85, "note": "Regulated NY T&D; low commodity length."},
-    {"name": "Ameren", "ticker": "AEE", "cik": null, "bucket": "regulated", "anchor": 85, "note": "Regulated Missouri/Illinois."},
-    {"name": "Eversource Energy", "ticker": "ES", "cik": null, "bucket": "regulated", "anchor": 85, "note": "Regulated New England T&D; offshore-wind position unwound."},
-    {"name": "PG&E", "ticker": "PCG", "cik": null, "bucket": "regulated", "anchor": 85, "note": "Regulated CA. Wildfire liability is deliberately an F6 overlay, NOT an F4 haircut — F4 carries structural business mix only."},
-
-    {"name": "Dominion Energy", "ticker": "D", "cik": null, "bucket": "mostly_regulated", "anchor": 72, "note": "Mostly regulated post-divestitures; offshore wind build still on balance sheet."},
-    {"name": "Entergy", "ticker": "ETR", "cik": null, "bucket": "mostly_regulated", "anchor": 72, "note": "Regulated Gulf utilities; merchant nuclear sleeve."},
-    {"name": "DTE Energy", "ticker": "DTE", "cik": null, "bucket": "mostly_regulated", "anchor": 72, "note": "Regulated Michigan + non-utility segment."},
-    {"name": "Public Service Enterprise Group", "ticker": "PEG", "cik": null, "bucket": "mostly_regulated", "anchor": 72, "note": "Regulated PSE&G + nuclear fleet selling into PJM."},
-    {"name": "NextEra Energy", "ticker": "NEE", "cik": null, "bucket": "mostly_regulated", "anchor": 65, "override_note": "Override 72 -> 65: genuine regulated/merchant hybrid — FPL is rate-based but NEER is a large merchant renewables book, more commodity-exposed than a standard regulated core."},
-    {"name": "Sempra", "ticker": "SRE", "cik": null, "bucket": "mostly_regulated", "anchor": 68, "override_note": "Override 72 -> 68: regulated utilities plus LNG length; infrastructure exposure sits outside the rate base."},
-
-    {"name": "Williams Companies", "ticker": "WMB", "cik": null, "bucket": "fee_based_midstream", "anchor": 65, "note": "Gas pipelines; largely fee-based. NOTE: non-standard XBRL debt tags — see EDGAR tag-gap issue."},
-    {"name": "Kinder Morgan", "ticker": "KMI", "cik": null, "bucket": "fee_based_midstream", "anchor": 65, "note": "Gas/products pipelines; take-or-pay heavy."},
-    {"name": "ONEOK", "ticker": "OKE", "cik": null, "bucket": "fee_based_midstream", "anchor": 65, "note": "NGL/gas gathering & processing; some spread risk."},
-    {"name": "Enterprise Products Partners", "ticker": "EPD", "cik": null, "bucket": "fee_based_midstream", "anchor": 65, "note": "MLP; integrated NGL/crude midstream."},
-    {"name": "Energy Transfer", "ticker": "ET", "cik": null, "bucket": "fee_based_midstream", "anchor": 60, "override_note": "Override 65 -> 60: large MLP with commodity-sensitive segments beyond the fee-based core."},
-
-    {"name": "Clearway Energy", "ticker": "CWEN", "cik": null, "bucket": "contracted_gen", "anchor": 58, "note": "Renewables/thermal largely under long-dated PPAs."},
-    {"name": "Brookfield Renewable", "ticker": "BEPC", "cik": null, "bucket": "contracted_gen", "anchor": 58, "note": "Contracted renewables platform; long-dated offtake."},
-
-    {"name": "Vistra", "ticker": "VST", "cik": null, "bucket": "merchant_ipp", "anchor": 45, "note": "Merchant gen + large retail book; nuclear/gas fleet."},
-    {"name": "NRG Energy", "ticker": "NRG", "cik": null, "bucket": "merchant_ipp", "anchor": 45, "note": "Merchant gen + retail; commodity + load exposure."},
-    {"name": "Constellation Energy", "ticker": "CEG", "cik": null, "bucket": "merchant_ipp", "anchor": 45, "note": "Largest US nuclear merchant fleet; sells into market."},
-    {"name": "Talen Energy", "ticker": "TLN", "cik": null, "bucket": "merchant_ipp", "anchor": 40, "override_note": "Override 45 -> 40: merchant gen with recent restructuring history."}
+    {
+      "name": "Duke Energy",
+      "ticker": "DUK",
+      "cik": null,
+      "bucket": "regulated",
+      "anchor": 85,
+      "note": "Large multi-state regulated electric/gas."
+    },
+    {
+      "name": "Southern Company",
+      "ticker": "SO",
+      "cik": null,
+      "bucket": "regulated",
+      "anchor": 85,
+      "note": "Regulated SE utilities; some contracted gen."
+    },
+    {
+      "name": "American Electric Power",
+      "ticker": "AEP",
+      "cik": null,
+      "bucket": "regulated",
+      "anchor": 85,
+      "note": "Regulated + large T&D footprint."
+    },
+    {
+      "name": "Exelon",
+      "ticker": "EXC",
+      "cik": null,
+      "bucket": "regulated",
+      "anchor": 85,
+      "note": "Pure regulated T&D after Constellation spin."
+    },
+    {
+      "name": "Xcel Energy",
+      "ticker": "XEL",
+      "cik": null,
+      "bucket": "regulated",
+      "anchor": 85,
+      "note": "Regulated; heavy renewables transition."
+    },
+    {
+      "name": "WEC Energy Group",
+      "ticker": "WEC",
+      "cik": null,
+      "bucket": "regulated",
+      "anchor": 85,
+      "note": "Regulated Midwest electric/gas."
+    },
+    {
+      "name": "Consolidated Edison",
+      "ticker": "ED",
+      "cik": null,
+      "bucket": "regulated",
+      "anchor": 85,
+      "note": "Regulated NY T&D; low commodity length."
+    },
+    {
+      "name": "Ameren",
+      "ticker": "AEE",
+      "cik": null,
+      "bucket": "regulated",
+      "anchor": 85,
+      "note": "Regulated Missouri/Illinois."
+    },
+    {
+      "name": "Eversource Energy",
+      "ticker": "ES",
+      "cik": null,
+      "bucket": "regulated",
+      "anchor": 85,
+      "note": "Regulated New England T&D; offshore-wind position unwound."
+    },
+    {
+      "name": "PG&E",
+      "ticker": "PCG",
+      "cik": null,
+      "bucket": "regulated",
+      "anchor": 85,
+      "note": "Regulated CA. Wildfire liability is deliberately an F6 overlay, NOT an F4 haircut \u2014 F4 carries structural business mix only."
+    },
+    {
+      "name": "Dominion Energy",
+      "ticker": "D",
+      "cik": null,
+      "bucket": "mostly_regulated",
+      "anchor": 72,
+      "note": "Mostly regulated post-divestitures; offshore wind build still on balance sheet."
+    },
+    {
+      "name": "Entergy",
+      "ticker": "ETR",
+      "cik": null,
+      "bucket": "mostly_regulated",
+      "anchor": 72,
+      "note": "Regulated Gulf utilities; merchant nuclear sleeve."
+    },
+    {
+      "name": "DTE Energy",
+      "ticker": "DTE",
+      "cik": null,
+      "bucket": "mostly_regulated",
+      "anchor": 72,
+      "note": "Regulated Michigan + non-utility segment."
+    },
+    {
+      "name": "Public Service Enterprise Group",
+      "ticker": "PEG",
+      "cik": null,
+      "bucket": "mostly_regulated",
+      "anchor": 72,
+      "note": "Regulated PSE&G + nuclear fleet selling into PJM."
+    },
+    {
+      "name": "NextEra Energy",
+      "ticker": "NEE",
+      "cik": null,
+      "bucket": "mostly_regulated",
+      "anchor": 65,
+      "override_note": "Override 72 -> 65: genuine regulated/merchant hybrid \u2014 FPL is rate-based but NEER is a large merchant renewables book, more commodity-exposed than a standard regulated core."
+    },
+    {
+      "name": "Sempra",
+      "ticker": "SRE",
+      "cik": null,
+      "bucket": "mostly_regulated",
+      "anchor": 68,
+      "override_note": "Override 72 -> 68: regulated utilities plus LNG length; infrastructure exposure sits outside the rate base."
+    },
+    {
+      "name": "Williams Companies",
+      "ticker": "WMB",
+      "cik": null,
+      "bucket": "fee_based_midstream",
+      "anchor": 65,
+      "note": "Gas pipelines; largely fee-based. NOTE: non-standard XBRL debt tags \u2014 see EDGAR tag-gap issue."
+    },
+    {
+      "name": "Kinder Morgan",
+      "ticker": "KMI",
+      "cik": null,
+      "bucket": "fee_based_midstream",
+      "anchor": 65,
+      "note": "Gas/products pipelines; take-or-pay heavy."
+    },
+    {
+      "name": "ONEOK",
+      "ticker": "OKE",
+      "cik": null,
+      "bucket": "fee_based_midstream",
+      "anchor": 65,
+      "note": "NGL/gas gathering & processing; some spread risk."
+    },
+    {
+      "name": "Enterprise Products Partners",
+      "ticker": "EPD",
+      "cik": null,
+      "bucket": "fee_based_midstream",
+      "anchor": 65,
+      "note": "MLP; integrated NGL/crude midstream."
+    },
+    {
+      "name": "Energy Transfer",
+      "ticker": "ET",
+      "cik": null,
+      "bucket": "fee_based_midstream",
+      "anchor": 60,
+      "override_note": "Override 65 -> 60: large MLP with commodity-sensitive segments beyond the fee-based core."
+    },
+    {
+      "name": "Clearway Energy",
+      "ticker": "CWEN",
+      "cik": null,
+      "bucket": "contracted_gen",
+      "anchor": 58,
+      "note": "Renewables/thermal largely under long-dated PPAs."
+    },
+    {
+      "name": "Vistra",
+      "ticker": "VST",
+      "cik": null,
+      "bucket": "merchant_ipp",
+      "anchor": 45,
+      "note": "Merchant gen + large retail book; nuclear/gas fleet."
+    },
+    {
+      "name": "NRG Energy",
+      "ticker": "NRG",
+      "cik": null,
+      "bucket": "merchant_ipp",
+      "anchor": 45,
+      "note": "Merchant gen + retail; commodity + load exposure."
+    },
+    {
+      "name": "Constellation Energy",
+      "ticker": "CEG",
+      "cik": null,
+      "bucket": "merchant_ipp",
+      "anchor": 45,
+      "note": "Largest US nuclear merchant fleet; sells into market."
+    },
+    {
+      "name": "Talen Energy",
+      "ticker": "TLN",
+      "cik": null,
+      "bucket": "merchant_ipp",
+      "anchor": 40,
+      "override_note": "Override 45 -> 40: merchant gen with recent restructuring history."
+    }
   ],
   "_notes": {
-    "empty_bucket": "marketer_retail (35) has no constituent. No pure power/gas marketer in the 27 — VST and NRG carry large retail books but bucket as merchant_ipp on primary business. Accepted gap; F4 range in the live universe therefore runs 40-85, not 35-85.",
-    "pcg": "PG&E sits at the regulated anchor by design. Wildfire liability is an F6 overlay. An 85 on PCG will read as wrong without this context — keep the note visible in any published universe table."
+    "empty_bucket": "marketer_retail (35) has no constituent. No pure power/gas marketer in the 27 \u2014 VST and NRG carry large retail books but bucket as merchant_ipp on primary business. Accepted gap; F4 range in the live universe therefore runs 40-85, not 35-85.",
+    "pcg": "PG&E sits at the regulated anchor by design. Wildfire liability is an F6 overlay. An 85 on PCG will read as wrong without this context \u2014 keep the note visible in any published universe table."
   }
 }
