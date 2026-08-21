@@ -10,6 +10,12 @@ meant for human review. The point is a score you can argue with, not a black box
 
 Built by [ComtechAI](https://comtechai.com). Methodology version: `ccr-ref-1.3`.
 
+## Status: v1, deliberately stable
+
+This repo is a scope-frozen reference implementation. It stays published and working;
+bug fixes and upstream-breakage patches are welcome, new capability is out of scope here.
+See `DEVELOPMENT.md` for setup, tests, and contribution rules.
+
 ## How it works
 
 One MCP tool, `counterparty.health`, takes a company name or ticker. It resolves the SEC
@@ -34,10 +40,10 @@ filing or feed behind it. Where a figure is a proxy (see limitations), the sourc
 
 ## Install
 
-Requires Python 3.10–3.13. (The `mcp` dependency does not yet build cleanly on 3.14.)
+Requires Python 3.10–3.14.
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -e .
 ```
 
